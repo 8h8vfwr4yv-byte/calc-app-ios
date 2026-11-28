@@ -103,6 +103,8 @@ struct CalculatorView: View {
             }
             .padding(.top, 40)
 
+          GlassEffectContainer(spacing: 12) {
+            VStack(spacing: 12) {
             ForEach(buttons, id: \.self) { row in
                 HStack(spacing: 12) {
                     ForEach(row, id: \.self) { title in
@@ -110,10 +112,20 @@ struct CalculatorView: View {
                     }
                 }
             }
+            }
+          }
             Spacer()
         }
         .padding()
-        .background(Color.black.ignoresSafeArea())
+        .background {
+            ZStack {
+                Color.black
+                Circle().fill(Color.blue.opacity(0.45)).frame(width: 340, height: 340).blur(radius: 90).offset(x: -110, y: -260)
+                Circle().fill(Color.purple.opacity(0.4)).frame(width: 300, height: 300).blur(radius: 90).offset(x: 130, y: 240)
+                Circle().fill(Color.orange.opacity(0.22)).frame(width: 220, height: 220).blur(radius: 80).offset(x: 120, y: -60)
+            }
+            .ignoresSafeArea()
+        }
         .preferredColorScheme(.dark)
     }
 
@@ -127,8 +139,12 @@ struct CalculatorView: View {
                 .font(.system(size: 28, weight: .medium))
                 .foregroundColor(title == "AC" ? .red : .white)
                 .frame(maxWidth: .infinity, maxHeight: 64)
-                .background(isOperator ? Color.orange : Color.gray.opacity(0.3))
-                .cornerRadius(16)
+                .glassEffect(
+                    isOperator
+                        ? .regular.tint(.orange.opacity(0.7)).interactive()
+                        : .regular.interactive(),
+                    in: RoundedRectangle(cornerRadius: 16)
+                )
         }
     }
 

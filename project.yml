@@ -2,7 +2,7 @@ name: CalcApp
 options:
   bundleIdPrefix: com.muse
   deploymentTarget:
-    iOS: "17.0"
+    iOS: "26.0"
 targets:
   CalcApp:
     type: application
